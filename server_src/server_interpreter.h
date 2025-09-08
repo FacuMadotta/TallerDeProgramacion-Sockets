@@ -3,9 +3,11 @@
 
 #include <sstream>
 #include <vector>
+
+#include "../common_src/car.h"
 #include "../common_src/message.h"
 #include "../common_src/player.h"
-#include "../common_src/car.h"
+
 #include "server_protocol.h"
 
 class ServerInterpretor {

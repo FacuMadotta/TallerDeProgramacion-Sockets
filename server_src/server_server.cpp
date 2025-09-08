@@ -3,6 +3,7 @@
 #include <fstream>
 #include <iostream>
 #include <sstream>
+
 #include "server_interpreter.h"
 
 #define COMMAND_MONEY "money"
@@ -10,7 +11,7 @@
 
 Server::Server(const std::string& port): protocol(port) {}
 
-GameData Server::read_file(std::ifstream& file){
+GameData Server::read_file(std::ifstream& file) {
     std::vector<Car> market;
     if (!file.is_open()) {
         return GameData{Player(0), market};
@@ -53,8 +54,9 @@ void Server::run(const std::string& file) {
     ServerInterpretor logic(protocol, game_data.player, game_data.market);
     while (!protocol.is_close()) {
         Message msg = protocol.receive_message();
-        if (msg.length == 0){
-            break;}
+        if (msg.length == 0) {
+            break;
+        }
         std::ostringstream response = logic.process_response(msg);
         std::cout << response.str();
     }

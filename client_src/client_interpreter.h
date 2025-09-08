@@ -2,8 +2,10 @@
 #define CLIENT_INTERPRETER_H
 
 #include <sstream>
-#include "../common_src/message.h"
+#include <string>
+
 #include "../common_src/car.h"
+#include "../common_src/message.h"
 
 class ClientInterpreter {
 

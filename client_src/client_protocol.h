@@ -14,7 +14,8 @@ private:
     std::string recv_string();
     Car recv_car();
     std::string float_to_str(float number);
-    std::string serialize_car(const std::string& name, const uint16_t& year, const std::string& price, const uint32_t& money);
+    std::string serialize_car(const std::string& name, const uint16_t& year,
+                              const std::string& price, const uint32_t& money);
 
 public:
     ClientProtocol(const std::string& hostname, const std::string& servname);

@@ -41,7 +41,7 @@ void ServerProtocol::send_error_message(const std::string& msg) {
 
 void ServerProtocol::send_action_code(uint8_t code) { peer.sendall(&code, ACTION_CODE); }
 
-Car ServerProtocol::get_car(std::istringstream& car){
+Car ServerProtocol::get_car(std::istringstream& car) {
     std::string name;
     unsigned int tmp_year;
     unsigned int tmp_price;
@@ -51,7 +51,7 @@ Car ServerProtocol::get_car(std::istringstream& car){
     return Car(name, year, price);
 }
 
-uint32_t ServerProtocol::get_money(std::istringstream& money){
+uint32_t ServerProtocol::get_money(std::istringstream& money) {
     unsigned int tmp_money;
     money >> tmp_money;
     return static_cast<uint32_t>(tmp_money);
@@ -74,42 +74,41 @@ Message ServerProtocol::receive_message() {
     return msg;
 }
 
-void ServerProtocol::send_message(std::ostringstream& msg, const std::vector<Car>& market) {
+void ServerProtocol::send_message(std::ostringstream msg, const std::vector<Car>& market) {
     std::istringstream iss(msg.str());
     uint8_t code;
     unsigned int tmp;
     iss >> tmp;
     code = static_cast<uint8_t>(tmp);
     send_action_code(code);
-    switch (code)
-    {
-    case SEND_INITIAL_MONEY :
-        send_money(get_money(iss));
-        break;
-    case SEND_CURRENT_CAR : {
-        send_car(get_car(iss));
-        break;
-    }
-    case SEND_CAR_BOUGHT : {
-        send_car(get_car(iss));
-        send_money(get_money(iss));
-        break;
-    }
-    case SEND_MARKET_INFO : {
-        uint16_t raw_length = htons(market.size());
-        peer.sendall(&raw_length, LENGTH);
-
-        for (const Car& c: market) {
-            send_car(c);
+    switch (code) {
+        case SEND_INITIAL_MONEY:
+            send_money(get_money(iss));
+            break;
+        case SEND_CURRENT_CAR: {
+            send_car(get_car(iss));
+            break;
         }
-        break;
-    }
-    default:
-        std::string error;
-        iss >> std::ws;
-        std::getline(iss, error);
-        send_error_message(error);
-        break;
+        case SEND_CAR_BOUGHT: {
+            send_car(get_car(iss));
+            send_money(get_money(iss));
+            break;
+        }
+        case SEND_MARKET_INFO: {
+            uint16_t raw_length = htons(market.size());
+            peer.sendall(&raw_length, LENGTH);
+
+            for (const Car& c: market) {
+                send_car(c);
+            }
+            break;
+        }
+        default:
+            std::string error;
+            iss >> std::ws;
+            std::getline(iss, error);
+            send_error_message(error);
+            break;
     }
 }
 

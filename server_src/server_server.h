@@ -2,12 +2,13 @@
 #define SERVER_H
 #include <string>
 #include <vector>
-#include "server_protocol.h"
-#include "../common_src/player.h"
-#include "../common_src/car.h"
 
-struct GameData
-{
+#include "../common_src/car.h"
+#include "../common_src/player.h"
+
+#include "server_protocol.h"
+
+struct GameData {
     Player player;
     std::vector<Car> market;
 };

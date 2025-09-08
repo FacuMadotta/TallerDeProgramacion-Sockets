@@ -43,7 +43,8 @@ std::string ClientProtocol::float_to_str(float number) {
     return oss.str();
 }
 
-std::string ClientProtocol::serialize_car(const std::string& name, const uint16_t& year, const std::string& price, const uint32_t& money){
+std::string ClientProtocol::serialize_car(const std::string& name, const uint16_t& year,
+                                          const std::string& price, const uint32_t& money) {
     std::ostringstream oss;
     oss << name << SPACE << year << SPACE << price << SPACE << money;
     return oss.str();

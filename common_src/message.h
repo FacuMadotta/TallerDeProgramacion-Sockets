@@ -1,10 +1,9 @@
 #ifndef MESSAGE_H
 #define MESSAGE_H
-#include <string>
 #include <cstdint>
+#include <string>
 
-struct Message
-{
+struct Message {
     uint8_t code;
     uint16_t length;
     std::string data;

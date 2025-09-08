@@ -5,6 +5,7 @@
 #include <sstream>
 
 #include "../common_src/constants.h"
+
 #include "client_interpreter.h"
 
 #define COMMAND_USERNAME "username"

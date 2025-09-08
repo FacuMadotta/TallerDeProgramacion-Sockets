@@ -74,7 +74,7 @@ Message ServerProtocol::receive_message() {
     return msg;
 }
 
-void ServerProtocol::send_message(std::ostringstream msg, const std::vector<Car>& market) {
+void ServerProtocol::send_message(const std::ostringstream& msg, const std::vector<Car>& market) {
     std::istringstream iss(msg.str());
     uint8_t code;
     unsigned int tmp;

@@ -26,7 +26,13 @@ public:
 
     bool is_close();
     Message receive_message();
-    void send_message(std::ostringstream msg, const std::vector<Car>& market);
+    void send_message(const std::ostringstream& msg, const std::vector<Car>& market);
+
+    ServerProtocol(const ServerProtocol&) = delete;
+    ServerProtocol& operator=(const ServerProtocol&) = delete;
+
+    ServerProtocol(ServerProtocol&&) = default;
+    ServerProtocol& operator=(ServerProtocol&&) = default;
 };
 
 #endif

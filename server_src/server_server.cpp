@@ -54,7 +54,7 @@ void Server::run(const std::string& file) {
     ServerInterpretor logic(protocol, game_data.player, game_data.market);
     while (!protocol.is_close()) {
         Message msg = protocol.receive_message();
-        if (msg.length == 0) {
+        if (msg.code == 0) {
             break;
         }
         std::ostringstream response = logic.process_response(msg);

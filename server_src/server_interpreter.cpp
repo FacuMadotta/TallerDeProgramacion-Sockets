@@ -77,6 +77,6 @@ std::ostringstream ServerInterpretor::process_response(const Message& msg) {
         default:
             break;
     }
-    protocol.send_message(message_to_client, market);
+    protocol.send_message(message_to_client.str(), market);
     return response;
 }

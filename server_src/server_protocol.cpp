@@ -58,7 +58,7 @@ uint32_t ServerProtocol::get_money(std::istringstream& money) {
 }
 
 Message ServerProtocol::receive_message() {
-    Message msg;
+    Message msg{};
     if (!peer.recvall(&msg.code, ACTION_CODE)) {
         return Message{};
     }
@@ -74,8 +74,8 @@ Message ServerProtocol::receive_message() {
     return msg;
 }
 
-void ServerProtocol::send_message(const std::ostringstream& msg, const std::vector<Car>& market) {
-    std::istringstream iss(msg.str());
+void ServerProtocol::send_message(const std::string& msg, const std::vector<Car>& market) {
+    std::istringstream iss(msg);
     uint8_t code;
     unsigned int tmp;
     iss >> tmp;

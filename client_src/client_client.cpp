@@ -28,8 +28,8 @@ void Client::run(std::string& line) {
     } else if (cmd == COMMAND_BUY_CAR) {
         protocol.send_message(BUY_CAR, arg);
     }
-    Message msg = protocol.receive_message();
-    ClientInterpreter logic;
-    std::ostringstream resp = logic.process_response(msg);
+    uint8_t code = protocol.receive_code();
+    ClientInterpreter logic(protocol);
+    std::ostringstream resp = logic.process_response(code);
     std::cout << resp.str();
 }

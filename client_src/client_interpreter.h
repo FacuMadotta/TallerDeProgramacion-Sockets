@@ -6,13 +6,16 @@
 
 #include "../common_src/car.h"
 #include "../common_src/message.h"
+#include "client_protocol.h"
 
 class ClientInterpreter {
-
+private:
+    ClientProtocol& protocol;
 public:
-    std::ostringstream process_response(const Message& msg);
-    std::string deserialize_car(std::istringstream& car);
-    std::string float_to_str(float num);
+    ClientInterpreter(ClientProtocol& protocol);
+    std::ostringstream process_response(const uint8_t& code);
+    std::string deserialize_car(Car& car);
+    std::string float_to_str(const float& num);
 };
 
 #endif

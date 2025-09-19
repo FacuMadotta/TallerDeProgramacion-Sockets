@@ -53,11 +53,11 @@ void Server::run(const std::string& file) {
     GameData game_data = read_file(data);
     ServerInterpretor logic(protocol, game_data.player, game_data.market);
     while (!protocol.is_close()) {
-        Message msg = protocol.receive_message();
-        if (msg.code == 0) {
+        uint8_t code = protocol.receive_code();
+        if (code == 0) {
             break;
         }
-        std::ostringstream response = logic.process_response(msg);
-        std::cout << response.str();
+        std::string response = logic.process_response(code);
+        std::cout << response;
     }
 }

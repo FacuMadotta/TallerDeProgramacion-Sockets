@@ -14,19 +14,17 @@ private:
     Socket acceptor;
     Socket peer;
 
-    void send_car(const Car& car);
-    void send_money(uint32_t amount);
-    void send_error_message(const std::string& msg);
-    void send_action_code(uint8_t code);
-    Car get_car(std::istringstream& car);
-    uint32_t get_money(std::istringstream& car);
-
 public:
     explicit ServerProtocol(const std::string& port);
 
     bool is_close();
-    Message receive_message();
-    void send_message(const std::ostringstream& msg, const std::vector<Car>& market);
+    uint8_t receive_code();
+    std::string receive_message();
+    void send_car(const Car& car);
+    void send_money(const uint32_t& amount);
+    void send_error_message(const std::string& msg);
+    void send_action_code(const uint8_t& code);
+    void send_length(const uint16_t& length);
 
     ServerProtocol(const ServerProtocol&) = delete;
     ServerProtocol& operator=(const ServerProtocol&) = delete;

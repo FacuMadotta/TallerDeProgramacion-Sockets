@@ -17,7 +17,7 @@ int main(int argc, char* argv[]) {
         return ERROR;
     }
     try {
-        Client proto(HOSTNAME, SRV);
+        Client client(HOSTNAME, SRV);
         std::ifstream file(FILE);
         if (!file.is_open()) {
             return ERROR;
@@ -25,7 +25,7 @@ int main(int argc, char* argv[]) {
         std::string line;
         while (std::getline(file, line)) {
             if (!line.empty()) {
-                proto.run(line);
+                client.run(line);
             }
             if (std::cin.eof()) {
                 break;

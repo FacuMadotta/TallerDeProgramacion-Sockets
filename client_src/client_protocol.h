@@ -5,7 +5,6 @@
 
 #include "../common_src/car.h"
 #include "../common_src/constants.h"
-#include "../common_src/message.h"
 #include "../common_src/socket.h"
 
 class ClientProtocol {
@@ -20,7 +19,7 @@ public:
     uint8_t receive_code();
     std::string recv_string();
     Car recv_car();
-    std::string receive_money();
+    uint32_t receive_money();
     uint16_t receive_length();
 
     ClientProtocol(const ClientProtocol&) = delete;

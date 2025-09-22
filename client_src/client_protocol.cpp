@@ -15,9 +15,7 @@
 ClientProtocol::ClientProtocol(const std::string& host, const std::string& servname):
         socket(host.c_str(), servname.c_str()) {}
 
-void ClientProtocol::send_message(const uint8_t& code) {
-    socket.sendall(&code, ACTION_CODE);
-}
+void ClientProtocol::send_message(const uint8_t& code) { socket.sendall(&code, ACTION_CODE); }
 
 void ClientProtocol::send_message(const uint8_t& code, const std::string& data) {
     send_message(code);
@@ -43,14 +41,13 @@ Car ClientProtocol::recv_car() {
     return Car(name, year, price_float);
 }
 
-std::string ClientProtocol::receive_money() {
+uint32_t ClientProtocol::receive_money() {
     uint32_t net_money;
     socket.recvall(&net_money, QUANTITY);
-    uint32_t money = ntohl(net_money);
-    return std::to_string(money);   
+    return ntohl(net_money);
 }
 
-uint16_t ClientProtocol::receive_length(){
+uint16_t ClientProtocol::receive_length() {
     uint16_t net_count;
     socket.recvall(&net_count, LENGTH);
     return ntohs(net_count);

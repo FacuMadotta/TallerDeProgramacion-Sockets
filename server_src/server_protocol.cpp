@@ -49,7 +49,7 @@ uint8_t ServerProtocol::receive_code() {
     return code;
 }
 
-std::string ServerProtocol::receive_message(){
+std::string ServerProtocol::receive_message() {
     uint16_t raw_length;
     peer.recvall(&raw_length, LENGTH);
     uint16_t length = ntohs(raw_length);

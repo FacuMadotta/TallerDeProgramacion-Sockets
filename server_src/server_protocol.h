@@ -5,7 +5,6 @@
 
 #include "../common_src/car.h"
 #include "../common_src/constants.h"
-#include "../common_src/message.h"
 #include "../common_src/player.h"
 #include "../common_src/socket.h"
 

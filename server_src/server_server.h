@@ -16,11 +16,11 @@ struct GameData {
 class Server {
 private:
     ServerProtocol protocol;
+    GameData read_file(std::ifstream& file);
 
 public:
     explicit Server(const std::string& port);
     void run(const std::string& file);
-    GameData read_file(std::ifstream& file);
 };
 
 #endif

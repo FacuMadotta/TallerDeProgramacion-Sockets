@@ -34,17 +34,11 @@ GameData Server::read_file(std::ifstream& file) {
             uint16_t year;
             float price;
             iss >> name >> year >> price;
-            Car car = Car(name, year, price);
-            market.push_back(car);
+            market.push_back(Car(name, year, price));
         } else {
             break;
         }
-
-        if (std::cin.eof()) {
-            break;
-        }
     }
-    file.close();
     return GameData{Player(money), market};
 }
 

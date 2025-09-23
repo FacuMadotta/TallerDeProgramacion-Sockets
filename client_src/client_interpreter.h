@@ -11,12 +11,12 @@
 class ClientInterpreter {
 private:
     ClientProtocol& protocol;
+    std::string get_string_car(const Car& car);
+    std::string float_to_str(const float& num);
 
 public:
     explicit ClientInterpreter(ClientProtocol& protocol);
     std::ostringstream process_response(const uint8_t& code);
-    std::string deserialize_car(Car& car);
-    std::string float_to_str(const float& num);
 };
 
 #endif
